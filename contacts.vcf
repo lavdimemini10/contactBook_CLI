@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Lavdim Emini
+TEL:045111222
+EMAIL:lavdim@example.com
+CATEGORIES:work
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Alfred Haliti
+TEL:048222555
+EMAIL:alfred@example.com
+CATEGORIES:work
+END:VCARD
