@@ -5,6 +5,7 @@ from storage import load_contacts, save_contacts
 from vcard import export_vcard, import_vcard
 
 
+# Paraqet kontaktet me numra që përdoruesi t'i zgjedhë më lehtë.
 def show_contacts(contacts):
     if not contacts:
         print("Nuk ka kontakte.")
@@ -14,6 +15,7 @@ def show_contacts(contacts):
 
 
 def choose_contact(contacts):
+    # Kthen objektin e zgjedhur; None përdoret kur lista ose zgjedhja është e pavlefshme.
     show_contacts(contacts)
     if not contacts:
         return None
@@ -28,6 +30,7 @@ def choose_contact(contacts):
 
 
 def add_contact(contacts):
+    # Krijimi i objektit kontrollon automatikisht vlefshmërinë e fushave.
     contact = Contact(
         input("Emri: "),
         input("Telefoni (opsional): "),
@@ -44,6 +47,7 @@ def edit_contact(contacts):
     if contact is None:
         return
 
+    # Vlera ekzistuese ruhet kur përdoruesi shtyp Enter pa shkruar tekst të ri.
     print("Shtyp Enter per te lene fushen sic eshte.")
     name = input(f"Emri [{contact.name}]: ").strip() or contact.name
     phone = input(f"Telefoni [{contact.phone}]: ").strip() or contact.phone
@@ -64,6 +68,7 @@ def delete_contact(contacts):
 
 
 def search_contacts(contacts):
+    # Përkthen emrat e fushave në atributet përkatëse të klasës Contact.
     field = input("Kerko sipas (emer/telefon/email): ").strip().lower()
     fields = {"emer": "name", "telefon": "phone", "email": "email"}
     if field not in fields:
@@ -72,6 +77,7 @@ def search_contacts(contacts):
 
     word = input("Teksti per kerkim: ").strip().lower()
     attribute = fields[field]
+    # Kërkimi pranon edhe pjesë të emrit, telefonit ose email-it.
     matches = [contact for contact in contacts
                if word in getattr(contact, attribute).lower()]
     show_contacts(matches)
@@ -86,7 +92,9 @@ def change_tag(contacts):
 
 
 def main():
+    # Ngarkon të dhënat një herë dhe i mban në memorie gjatë përdorimit.
     contacts = load_contacts()
+    # Menuja përsëritet derisa përdoruesi të zgjedhë daljen.
     while True:
         print("\n--- Libri i Kontakteve ---")
         print("1. Shto kontakt     2. Shfaq kontaktet")
@@ -96,6 +104,7 @@ def main():
         print("9. Dil")
         choice = input("Zgjedhja: ").strip()
 
+        # Gabimet e të dhënave ose skedarëve shfaqen pa ndërprerë menynë.
         try:
             if choice == "1":
                 add_contact(contacts)
@@ -116,6 +125,7 @@ def main():
             elif choice == "8":
                 path = input("Skedari vCard per import: ").strip()
                 imported = import_vcard(path)
+                # Shton kartelat e lexuara dhe ruan listën e përditësuar.
                 contacts.extend(imported)
                 save_contacts(contacts)
                 print(f"U importuan {len(imported)} kontakte.")
